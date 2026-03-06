@@ -1,0 +1,128 @@
+databaseChangeLog:
+  - logicalFilePath: 202602201015_osago_driver.yml
+  - changeSet:
+      id: osago_driver_sequence
+      author: filipov
+      changes:
+        - createSequence:
+            incrementBy: 1
+            maxValue: 100000000
+            minValue: 1
+            sequenceName: osago_driver_sequence
+            startValue: 1
+  - changeSet:
+      id: osago_driver
+      author: filipov
+      changes:
+        - createTable:
+            tableName: osago_driver
+            remarks: "Водители застрахованные по ОСАГО"
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_osago_driver$id
+                  name: ID
+                  type: bigint
+                  defaultValueComputed: "nextval('osago_driver_sequence')"
+                  remarks: "Уникальный идентификатор"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  remarks: "Дата создания"
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  remarks: "Дата обновления"
+              - column:
+                  name: insurance_company_id
+                  type: bigint
+                  remarks: "Ссылка на страховую компанию"
+              - column:
+                  name: start_date
+                  type: timestamptz
+                  remarks: "дата начала действия полиса"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: passport_series
+                  type: varchar(2000)
+                  remarks: "серия паспорта"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: passport_number
+                  type: varchar(2000)
+                  remarks: "номер паспорта"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: varchar(2000)
+                  remarks: "имя"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: surname
+                  type: varchar(2000)
+                  remarks: "фамилия"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: birth_date
+                  type: date
+                  remarks: "дата рождения"
+              - column:
+                  name: pinfl
+                  type: varchar(2000)
+                  remarks: "пинфл"
+              - column:
+                  name: license_series
+                  type: varchar(2000)
+                  remarks: "серия водительского удостоверения"
+              - column:
+                  name: license_number
+                  type: varchar(2000)
+                  remarks: "номер водительского удостоверения"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: license_issue_date
+                  type: date
+                  remarks: "дата выдачи водительского удостоверения"
+              - column:
+                  name: relative
+                  type: varchar(2000)
+                  remarks: "вид родственной связи"
+              - column:
+                  name: kbm
+                  type: numeric(10,2)
+                  remarks: "кбм"
+              - column:
+                  name: request_id
+                  type: bigint
+                  remarks: "ид. заявки"
+  - changeSet:
+      id: i_osago_driver$request_id
+      author: filipov
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: request_id
+            indexName: i_osago_driver$request_id
+            tableName: osago_driver
+  - changeSet:
+      id: fk_osago_driver$request_id
+      author: filipov
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: request_id
+            baseTableName: osago_driver
+            constraintName: fk_osago_driver$request_id
+            referencedColumnNames: id
+            referencedTableName: osago_request

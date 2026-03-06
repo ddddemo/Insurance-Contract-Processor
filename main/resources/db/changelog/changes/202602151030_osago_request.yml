@@ -1,0 +1,259 @@
+databaseChangeLog:
+  - logicalFilePath: 202602151030_osago_request.yml
+  - changeSet:
+      id: osago_request_sequence
+      author: filipov
+      changes:
+        - createSequence:
+            incrementBy: 1
+            maxValue: 100000000
+            minValue: 1
+            sequenceName: osago_request_sequence
+            startValue: 1
+  - changeSet:
+      id: osago_request
+      author: filipov
+      changes:
+        - createTable:
+            tableName: osago_request
+            remarks: "Запрос на создание ОСАГО"
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_osago_request$id
+                  name: ID
+                  type: bigint
+                  defaultValueComputed: "nextval('osago_request_sequence')"
+                  remarks: "Уникальный идентификатор"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  remarks: "Дата создания"
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  remarks: "Дата обновления"
+              - column:
+                  name: insurance_company_id
+                  type: bigint
+                  remarks: "Ссылка на страховую компанию"
+              - column:
+                  name: start_date
+                  type: timestamptz
+                  remarks: "дата начала действия полиса"
+              - column:
+                  name: period_id
+                  type: bigint
+                  remarks: "период страхования"
+              - column:
+                  name: end_date
+                  type: timestamptz
+                  remarks: "дата окончания действия полиса"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: is_limited
+                  type: boolean
+                  remarks: "признак ограниченной страховки"
+              - column:
+                  name: calculated_amount_uzs
+                  type: numeric(19,2)
+                  remarks: "стоимость полиса"
+              - column:
+                  name: amount_uzs
+                  type: numeric(19,2)
+                  remarks: "стоимость полиса"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: model
+                  type: varchar(2000)
+                  remarks: "марка и модель тс"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: plate_number
+                  type: varchar(2000)
+                  remarks: "гос.номер тс"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: tech_passport_series
+                  type: varchar(2000)
+                  remarks: "серия техпаспорта"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: tech_passport_number
+                  type: varchar(2000)
+                  remarks: "Номер тех паспорта"
+              - column:
+                  name: owner_pinfl
+                  type: varchar(2000)
+                  remarks: "пинфл собственника тс"
+              - column:
+                  name: owner_passport_series
+                  type: varchar(2000)
+                  remarks: "серия паспорта собственника тс"
+              - column:
+                  name: owner_passport_number
+                  type: varchar(2000)
+                  remarks: "номер паспорта собственника тс"
+              - column:
+                  name: owner_org_inn
+                  type: varchar(2000)
+                  remarks: "инн организации собственника тс"
+              - column:
+                  name: applicant_customer_id
+                  type: varchar(2000)
+                  remarks: "uzumId страхователя"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: applicant_pinfl
+                  type: varchar(2000)
+                  remarks: "pinfl страхователя"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: applicant_passport_series
+                  type: varchar(2000)
+                  remarks: "серия паспорта страхователя"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: applicant_passport_number
+                  type: varchar(2000)
+                  remarks: "номер паспорта страхователя"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: applicant_phone_number
+                  type: varchar(2000)
+                  remarks: "телефон страхователя"
+              - column:
+                  name: total_kbm
+                  type: numeric(10,2)
+                  remarks: "общий кбм"
+              - column:
+                  name: order_id
+                  type: varchar(2000)
+                  remarks: "ид заявки в ск"
+              - column:
+                  name: contract_id
+                  type: varchar(2000)
+                  remarks: "ид контракта в ск"
+              - column:
+                  name: transaction_id
+                  type: varchar(2000)
+                  remarks: "ид транзакции в ск"
+              - column:
+                  name: policy_number
+                  type: varchar(2000)
+                  remarks: "серия и номер полиса"
+              - column:
+                  name: policy_url
+                  type: varchar(2000)
+                  remarks: "url полиса"
+              - column:
+                  name: job_attempt
+                  type: integer
+                  defaultValue: 0
+                  remarks: "количество попыток получения статуса"
+              - column:
+                  name: job_error
+                  type: boolean
+                  defaultValueBoolean: false
+                  remarks: "признак ошибки при получении статуса"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: status
+                  type: varchar(2000)
+                  remarks: "статус заявки"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: status_updated_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  remarks: "время обновления статуса"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: request_updated_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  remarks: "время обновления заявки"
+
+  - changeSet:
+      id: i_osago_request$plate_number
+      author: filipov
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: plate_number
+            indexName: i_osago_request$plate_number
+            tableName: osago_request
+  - changeSet:
+      id: i_or$pn_tps_tpn_s
+      author: filipov
+      changes:
+        - createIndex:
+            tableName: osago_request
+            indexName: uk_osago_request_draft
+            columns:
+              - column: { name: plate_number }
+              - column: { name: tech_passport_series }
+              - column: { name: tech_passport_number }
+              - column: { name: status }
+  - changeSet:
+      id: iu_or$pn_tps_tpn_s_draft
+      author: filipov
+      changes:
+        - createIndex:
+            tableName: osago_request
+            indexName: iu_or$pn_tps_tpn_s
+            unique: true
+            where: status = 'DRAFT'
+            columns:
+              - column:
+                  name: plate_number
+              - column:
+                  name: tech_passport_series
+              - column:
+                  name: tech_passport_number
+  - changeSet:
+      id: chk_osago_request_status
+      author: filipov
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE osago_request
+              ADD CONSTRAINT chk_osago_request_status
+              CHECK (status IN (
+                'DRAFT',
+                'CONTRACT',
+                'PAYED',
+                'ISSUED',
+                'CANCELLED',
+                'TERMINATED',
+                'EXPIRED'
+              ));
+  - changeSet:
+      id: i_or$tps_tpn_s
+      author: filipov
+      changes:
+        - createIndex:
+            tableName: osago_request
+            indexName: i_or$tps_tpn_s
+            columns:
+              - column: { name: tech_passport_series }
+              - column: { name: tech_passport_number }
+              - column: { name: status }

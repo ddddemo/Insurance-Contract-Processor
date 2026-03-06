@@ -1,0 +1,82 @@
+databaseChangeLog:
+  - logicalFilePath: 202602261500_ref_insurance_region.yml
+  - changeSet:
+      id: ref_insurance_region_sequence
+      author: filipov
+      changes:
+        - createSequence:
+            incrementBy: 1
+            maxValue: 100000000
+            minValue: 1
+            sequenceName: ref_insurance_region_sequence
+            startValue: 1
+  - changeSet:
+      id: ref_insurance_region
+      author: filipov
+      changes:
+        - createTable:
+            tableName: ref_insurance_region
+            remarks: ""
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_ref_insurance_region$id
+                  name: ID
+                  type: bigint
+                  defaultValueComputed: "nextval('ref_insurance_region_sequence')"
+                  remarks: "Уникальный идентификатор"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  remarks: "Дата создания"
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  remarks: "Дата обновления"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: region
+                  type: varchar(2000)
+                  remarks: "Регион"
+              - column:
+                  name: insurance_company_id
+                  type: bigint
+                  remarks: "ид. страховой компании"
+
+  - changeSet:
+      id: i_ref_insurance_region$insurance_company_id
+      author: filipov
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: insurance_company_id
+            indexName: i_ref_insurance_region$insurance_company_id
+            tableName: ref_insurance_region
+  - changeSet:
+      id: fk_ref_insurance_region$insurance_company_id
+      author: filipov
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: insurance_company_id
+            baseTableName: ref_insurance_region
+            constraintName: fk_ref_insurance_region$insurance_company_id
+            referencedColumnNames: id
+            referencedTableName: ref_insurance_company
+
+  - changeSet:
+      id: i_ref_insurance_region$region
+      author: filipov
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: insurance_company_id
+            indexName: i_ref_insurance_region$region
+            tableName: ref_insurance_region

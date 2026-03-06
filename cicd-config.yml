@@ -1,0 +1,53 @@
+pipeline:
+  build:
+    - graddle
+  docker:
+    - build-image
+  test:
+    - graddle-test
+  swagger:
+    - build-swagger
+    - validate-swagger
+    - trigger-swagger
+  deploy:
+    - deploy-preprod
+
+variables:
+  SERVER_PORT: 8081
+  SPRING_PROFILE: build-test
+  POSTGRES_DB_URL: jdbc:postgresql://postgres:5432/insurance-contract-processor
+  POSTGRES_DB_USERNAME: postgres
+  POSTGRES_DB_PASSWORD: postgres
+  POSTGRES_DB: insurance-contract-processor
+  POSTGRES_POOL_SIZE: 5
+  SENTRY_DSN: http://whatever@localhost/anyproject
+  SENTRY_TRACES_SAMPLE_RATE: 1.0
+
+services:
+  - postgres
+
+jobs:
+  graddle:
+    image: 8.6.0-jdk21-alpine
+    artifacts:
+      - build/libs/*.jar
+      - build/classes/java/main/
+      - build/resources/main/
+
+  graddle-test:
+    image: 8.6.0-jdk21-alpine
+    services:
+      - postgres
+    script:
+      - gradle test -Dspring.profiles.active=build-test
+
+  build-swagger:
+    type: graddle
+    image: 8.6.0-jdk21-alpine
+    cmd: gradle
+    options: generateOpenApiDocs
+    settings: -Dspring.profiles.active=swagger -Dserver.port=8081
+    swagger_file: build/swagger/swagger.yaml
+
+  deploy-preprod:
+    service: insurance-contract-processor

@@ -1,0 +1,101 @@
+databaseChangeLog:
+  - logicalFilePath: 202602101030_vehicle.yml
+  - changeSet:
+      id: vehicle_sequence
+      author: filipov
+      changes:
+        - createSequence:
+            incrementBy: 1
+            maxValue: 100000000
+            minValue: 1
+            sequenceName: vehicle_sequence
+            startValue: 1
+  - changeSet:
+      id: vehicle
+      author: filipov
+      changes:
+        - createTable:
+            tableName: vehicle
+            remarks: "Транспортные средства добавленные пользователем вручную"
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_vehicle$id
+                  name: ID
+                  type: bigint
+                  remarks: "Уникальный идентификатор"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: timestamptz
+                  remarks: "Дата создания"
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  remarks: "Дата обновления"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: model
+                  type: varchar(2000)
+                  remarks: "Модель"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: tech_passport_series
+                  type: varchar(2000)
+                  remarks: "Серия тех паспорта"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: tech_passport_number
+                  type: varchar(2000)
+                  remarks: "Номер тех паспорта"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: plate_number
+                  type: varchar(2000)
+                  remarks: "Гос номер"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: is_deleted
+                  type: boolean
+                  defaultValue: false
+                  remarks: "Гос номер"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_pinfl
+                  type: varchar(2000)
+                  remarks: "пинфл пользователя приложения"
+              - column:
+                  name: owner_pinfl
+                  type: varchar(2000)
+                  remarks: "пинфл владельца"
+              - column:
+                  name: owner_passport_series
+                  type: varchar(2000)
+                  remarks: "серия паспорта владельца"
+              - column:
+                  name: owner_passport_number
+                  type: varchar(2000)
+                  remarks: "номер паспорта владельца"
+              - column:
+                  name: owner_inn
+                  type: varchar(2000)
+                  remarks: "номер паспорта владельца"
+  - changeSet:
+      id: i_vehicle$user_pinfl
+      author: filipov
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: user_pinfl
+            indexName: i_vehicle$user_pinfl
+            tableName: vehicle

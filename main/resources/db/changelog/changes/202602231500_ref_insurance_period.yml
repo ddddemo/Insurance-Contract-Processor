@@ -1,0 +1,80 @@
+databaseChangeLog:
+  - logicalFilePath: 202602231500_ref_insurance_period.yml
+  - changeSet:
+      id: ref_insurance_period_sequence
+      author: filipov
+      changes:
+        - createSequence:
+            incrementBy: 1
+            maxValue: 100000000
+            minValue: 1
+            sequenceName: ref_insurance_period_sequence
+            startValue: 1
+  - changeSet:
+      id: ref_insurance_period
+      author: filipov
+      changes:
+        - createTable:
+            tableName: ref_insurance_period
+            remarks: ""
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_ref_insurance_period$id
+                  name: ID
+                  type: bigint
+                  defaultValueComputed: "nextval('ref_insurance_period_sequence')"
+                  remarks: "Уникальный идентификатор"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  remarks: "Дата создания"
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  remarks: "Дата обновления"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: product
+                  type: varchar(2000)
+                  remarks: "страховой продукт"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: value
+                  type: varchar(2000)
+                  remarks: "период страхования"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: lang
+                  type: varchar(2000)
+                  remarks: "период страхования"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: text
+                  type: varchar(2000)
+                  remarks: "текст значения"
+              - column:
+                  name: base_price
+                  type: numeric(19,2)
+                  remarks: "базовая цена"
+  - changeSet:
+      id: i_rip$product_lang
+      author: filipov
+      changes:
+        - createIndex:
+            tableName: ref_insurance_period
+            indexName: i_rip$product_lang
+            columns:
+              - column:
+                  name: product
+              - column:
+                  name: lang

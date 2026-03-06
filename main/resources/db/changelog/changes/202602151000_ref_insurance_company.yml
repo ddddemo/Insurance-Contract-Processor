@@ -1,0 +1,64 @@
+databaseChangeLog:
+  - logicalFilePath: 202602151000_ref_insurance_company.yml
+  - changeSet:
+      id: ref_insurance_company_sequence
+      author: filipov
+      changes:
+        - createSequence:
+            incrementBy: 1
+            maxValue: 100000000
+            minValue: 1
+            sequenceName: ref_insurance_company_sequence
+            startValue: 1
+  - changeSet:
+      id: ref_insurance_company
+      author: filipov
+      changes:
+        - createTable:
+            tableName: ref_insurance_company
+            remarks: "Страховые компании"
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_ref_insurance_company$id
+                  name: ID
+                  type: bigint
+                  defaultValueComputed: "nextval('ref_insurance_company_sequence')"
+                  remarks: "Уникальный идентификатор"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  remarks: "Дата создания"
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  remarks: "Дата обновления"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: varchar(2000)
+                  remarks: "название страховой компании"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: rating
+                  type: varchar(2000)
+                  remarks: "рейтинг страховой компании"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: is_default
+                  type: boolean
+                  remarks: "выбрана по-умолчанию"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: is_active
+                  type: boolean
+                  remarks: "активна"

@@ -1,0 +1,116 @@
+[versions]
+# Плагины
+spring-boot = "3.4.2"
+spring-dependency-management = "1.1.7"
+springdocGradle = "1.9.0"
+
+# Библиотеки
+springdoc-openapi = "2.8.0"
+mapstruct = "1.5.5.Final"
+lombok = "1.18.42"
+postgresql = "42.6.0"
+sentry = "7.20.1"
+log-formatter = "1.0.16-spring-boot-3"
+lombok-mapstruct-binding = "0.2.0"
+micrometer-prometheus = "1.16.0"
+log4j-slf4j2 = "2.23.1"
+httpclient5 = "5.3.1"
+feign = "13.8"
+jackson-dataformat-xml = "2.21.0"
+resilience4j = "2.3.0"
+nimbus = "10.7"
+
+[libraries]
+# Spring Boot Starters
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "spring-boot" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator", version.ref = "spring-boot" }
+spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa", version.ref = "spring-boot" }
+spring-boot-starter-websocket = { module = "org.springframework.boot:spring-boot-starter-websocket", version.ref = "spring-boot" }
+spring-boot-starter-log4j2 = { module = "org.springframework.boot:spring-boot-starter-log4j2", version.ref = "spring-boot" }
+spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security", version.ref = "spring-boot" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation", version.ref = "spring-boot" }
+resilience4j-spring-boot3 = { module = "io.github.resilience4j:resilience4j-spring-boot3", version.ref = "resilience4j" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "spring-boot" }
+spring-boot-devtools = { module = "org.springframework.boot:spring-boot-devtools", version.ref = "spring-boot" }
+liquibase-core = { module = "org.liquibase:liquibase-core", version = "4.23.2" }
+httpclient5 = { module = "org.apache.httpcomponents.client5:httpclient5" }
+feign-core = { module = "io.github.openfeign:feign-core", version.ref = "feign"}
+nimbus-jose-jwt = { module = "com.nimbusds:nimbus-jose-jwt", version.ref = "nimbus" }
+tink = { module = "com.google.crypto.tink:tink", version = "1.20.0" }
+jwt = { module = "com.auth0:java-jwt", version = "4.5.0" }
+
+# Logging
+log4j-slf4j2-impl = { module = "org.apache.logging.log4j:log4j-slf4j2-impl", version.ref = "log4j-slf4j2" }
+jackson-dataformat-xml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-xml" }
+
+# Database
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+# Monitoring & Docs
+sentry-spring-boot-starter = { module = "io.sentry:sentry-spring-boot-starter-jakarta", version.ref = "sentry" }
+springdoc-openapi = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc-openapi" }
+micrometer-registry-prometheus = { module = "io.micrometer:micrometer-registry-prometheus", version.ref = "micrometer-prometheus" }
+
+# Test
+h2 = { module = "com.h2database:h2", version = "2.4.240" }
+
+# Utilities
+mapstruct = { module = "org.mapstruct:mapstruct", version.ref = "mapstruct" }
+mapstruct-processor = { module = "org.mapstruct:mapstruct-processor", version.ref = "mapstruct" }
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+lombok-mapstruct-binding = { module = "org.projectlombok:lombok-mapstruct-binding", version.ref = "lombok-mapstruct-binding" }
+commons-text = { module = "org.apache.commons:commons-text", version = "1.15.0" }
+
+
+[bundles]
+# Группы зависимостей
+spring-web = [
+    "spring-boot-starter-web",
+    "spring-boot-starter-actuator",
+    "spring-boot-starter-websocket",
+    "spring-boot-devtools",
+    "spring-boot-starter-security",
+    "spring-boot-starter-validation",
+    "feign-core",
+    "resilience4j-spring-boot3",
+    "commons-text",
+    "jwt"
+]
+
+spring-data = [
+    "spring-boot-starter-data-jpa"
+]
+
+database = [
+    "postgresql",
+    "h2"
+]
+
+logging = [
+    "spring-boot-starter-log4j2",
+    "log4j-slf4j2-impl",
+    "jackson-dataformat-xml"
+]
+
+monitoring = [
+    "sentry-spring-boot-starter",
+    "springdoc-openapi",
+    "micrometer-registry-prometheus"
+]
+
+mapstruct-tooling = [
+    "mapstruct",
+    "mapstruct-processor",
+    "lombok-mapstruct-binding"
+]
+
+testing = [
+    "spring-boot-starter-test",
+    "nimbus-jose-jwt",
+    "tink"
+]
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+springdoc-openapi = { id = "org.springdoc.openapi-gradle-plugin", version.ref = "springdocGradle" }

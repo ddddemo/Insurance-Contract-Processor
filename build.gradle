@@ -1,0 +1,114 @@
+plugins {
+    id "java"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
+    alias(libs.plugins.springdoc.openapi)
+}
+
+group = 'uz.uzum'
+version = '0.0.1-SNAPSHOT'
+description = 'Insurance Contract Processor'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+
+    configureEach {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+        exclude group: 'ch.qos.logback', module: 'logback-core'
+        exclude group: 'ch.qos.logback', module: 'logback-classic'
+    }
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+
+    maven {
+        url = uri("https://git.uzum.io/api/v4/projects/723/packages/maven")
+        name = "GitLab-723"
+        credentials(HttpHeaderCredentials) {
+            name = project.findProperty("PRIVATE_TOKEN") ? "PRIVATE-TOKEN" : "Job-Token"
+            value = project.findProperty("PRIVATE_TOKEN") ? "$PRIVATE_TOKEN" : System.getenv("CI_JOB_TOKEN")
+        }
+        authentication {
+            header(HttpHeaderAuthentication)
+        }
+    }
+
+}
+
+dependencies {
+    implementation libs.bundles.spring.web
+
+    implementation libs.bundles.spring.data
+
+    implementation libs.bundles.database
+
+    implementation libs.bundles.logging
+
+    implementation("uz.uzum:log-formatter:${libs.versions.log.formatter.get()}") {
+        exclude group: "ch.qos.logback", module: "logback-core"
+        exclude group: "ch.qos.logback", module: "logback-classic"
+    }
+
+    implementation(libs.liquibase.core)
+
+    implementation(libs.httpclient5)
+
+    implementation libs.bundles.monitoring
+
+    // MapStruct
+    implementation libs.mapstruct
+    annotationProcessor libs.mapstruct.processor
+    annotationProcessor libs.lombok.mapstruct.binding
+
+    testImplementation 'org.projectlombok:lombok:1.18.26'
+
+    compileOnly libs.lombok
+    annotationProcessor libs.lombok
+
+    testImplementation libs.bundles.testing
+    testImplementation libs.spring.boot.starter.web
+
+    implementation("org.jetbrains.kotlin:kotlin-reflect")
+}
+
+bootJar {
+    mainClass = 'uz.uzum.insurance.InsuranceContractProcessorApplication'
+    archiveFileName = "app.jar"
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "io.sentry:sentry-bom:${libs.versions.sentry.get()}"
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.named('forkedSpringBootRun') {
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+
+
+openApi {
+    apiDocsUrl = "http://localhost:8081/v3/api-docs"
+    outputDir = file("build/swagger")
+    outputFileName = "swagger.yaml"
+    customBootRun {
+        jvmArgs = [
+                "-Dspring.profiles.active=swagger",
+                "-Dserver.port=8081"
+        ]
+    }
+}

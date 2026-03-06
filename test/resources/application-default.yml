@@ -1,0 +1,30 @@
+server:
+  port: 8081
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/insurance
+    username: user
+    password: password
+    hikari:
+      maximum-pool-size: 40
+  liquibase:
+    password: password
+    url: jdbc:postgresql://localhost:5433/insurance
+    user: user
+    enabled: false
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+
+logging:
+  config: classpath:log4j2-local.xml
+
+uzumid:
+  base-url: https://id.preprod.ufintech.uz
+  username: zzKaMtA703tiH
+  password: 6XvsY4DT0Y5nZ
+
+insurance-external-processor:
+  base-url: https://localhost

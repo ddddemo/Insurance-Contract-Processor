@@ -1,0 +1,100 @@
+databaseChangeLog:
+  - logicalFilePath: 202602241500_ref_qna.yml
+  - changeSet:
+      id: ref_qna_sequence
+      author: filipov
+      changes:
+        - createSequence:
+            incrementBy: 1
+            maxValue: 100000000
+            minValue: 1
+            sequenceName: ref_qna_sequence
+            startValue: 1
+  - changeSet:
+      id: ref_qna
+      author: filipov
+      changes:
+        - createTable:
+            tableName: ref_qna
+            remarks: ""
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_ref_qna$id
+                  name: ID
+                  type: bigint
+                  defaultValueComputed: "nextval('ref_qna_sequence')"
+                  remarks: "Уникальный идентификатор"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  remarks: "Дата создания"
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  remarks: "Дата обновления"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: product
+                  type: varchar(2000)
+                  remarks: "страховой продукт"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: question
+                  type: varchar(8000)
+                  remarks: "текст вопроса"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: answer
+                  type: varchar(8000)
+                  remarks: "текст ответа"
+              - column:
+                  constraints:
+                    nullable: false
+                  name: lang
+                  type: varchar(10)
+                  remarks: "текст значения"
+              - column:
+                  name: insurance_company_id
+                  type: bigint
+                  remarks: "ид. страховой компании"
+
+  - changeSet:
+      id: i_ref_qna$insurance_company_id
+      author: filipov
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: insurance_company_id
+            indexName: i_ref_qna$insurance_company_id
+            tableName: ref_qna
+  - changeSet:
+      id: fk_ref_qna$insurance_company_id
+      author: filipov
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: insurance_company_id
+            baseTableName: ref_qna
+            constraintName: fk_ref_qna$insurance_company_id
+            referencedColumnNames: id
+            referencedTableName: ref_insurance_company
+  - changeSet:
+      id: i_ref_qna$ici_p_l
+      author: filipov
+      changes:
+        - createIndex:
+            tableName: ref_qna
+            indexName: i_ref_qna$ici_p_l
+            columns:
+              - column: { name: insurance_company_id }
+              - column: { name: product }
+              - column: { name: lang }

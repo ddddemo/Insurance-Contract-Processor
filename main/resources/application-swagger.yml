@@ -1,0 +1,26 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:swagger
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: none
+  liquibase:
+    enabled: false
+
+sentry:
+  enabled: false
+
+uzumid:
+  base-url: https://b2bid.preprod.ufintech.uz
+  username: zzKaMtA703tiH
+  password: 6XvsY4DT0Y5nZ
+
+insurance-external-processor:
+  base-url: https://localhost

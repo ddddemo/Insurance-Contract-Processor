@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: Insurance Contract Processor
+  profiles:
+    active: ${SPRING_PROFILE:default}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: InsuranceContractProcessorPool
+      maximum-pool-size: 100
+      minimum-idle: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: false
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        "[http.server.requests]": true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+logging:
+  config: classpath:log4j2-build.xml
+
+springdoc:
+  swagger-ui:
+    operations-sorter: method
+    tags-sorter: alpha
+
+opentelemetry:
+  logging:
+    exclude:
+      - /actuator/prometheus
+      - /actuator/health
+      - /actuator/info
+      - /v3/api-docs
+
+uzumid:
+  b2b-customers-identification: /api/b2b/customers/{customer_id}/identification
+
+insurance-external-processor:
+  osago-request-contract: /api/osago/request/contract
+  osago-request-calculate: /api/osago/request/calculate
+  vehicles-sync: /api/vehicles/sync
+  provider-person: api/person
+  provider-driver-kbm: api/driver/kbm
+  provider-driver-licence: api/driver/licence
+  osago-request-policy: api/osago/request/policy

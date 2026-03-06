@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO" packages="io.opentelemetry.instrumentation.log4j.appender.v2_17">
+    <Appenders>
+
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n%throwable"/>
+        </Console>
+
+        <OpenTelemetry name="OpenTelemetryAppender"
+                       captureMapMessageAttributes="true"
+                       captureExperimentalAttributes="true"
+                       captureContextDataAttributes="*"
+                       captureMarkerAttribute="true"/>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="OpenTelemetryAppender"/>
+        </Root>
+    </Loggers>
+</Configuration>
